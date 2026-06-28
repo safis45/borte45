@@ -1,0 +1,119 @@
+/* ============================================================
+   profile.css v2  —  Sekmeli profesyonel profil
+   ============================================================ */
+
+/* Hero kartı */
+.prf-hero {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 1rem 1.2rem .8rem;
+  background: linear-gradient(135deg, var(--color-accent-primary), #8B5CF6);
+  color: #fff;
+}
+.prf-hero-avatar {
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 26px;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 2px solid rgba(255,255,255,.4);
+}
+.prf-hero-info { flex: 1; min-width: 0; }
+.prf-hero-name  { font-size: 15px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.prf-hero-email { font-size: 11px; color: rgba(255,255,255,.75); margin-top: 2px; }
+.prf-hero-badge { display: inline-block; font-size: 10px; font-weight: 700; background: rgba(255,255,255,.2); border-radius: 10px; padding: 2px 8px; margin-top: 4px; }
+
+/* XP / Seviye */
+.prf-hero-level { text-align: center; flex-shrink: 0; }
+.prf-lv-num  { font-size: 12px; font-weight: 800; color: rgba(255,255,255,.9); margin-bottom: 4px; }
+.prf-lv-bar  { width: 60px; height: 4px; background: rgba(255,255,255,.25); border-radius: 99px; overflow: hidden; }
+.prf-lv-fill { height: 100%; background: #fff; border-radius: 99px; transition: width .5s; }
+.prf-lv-xp   { font-size: 10px; color: rgba(255,255,255,.7); margin-top: 3px; }
+
+/* Sekme çubuğu */
+.prf-tab-bar {
+  display: flex;
+  border-bottom: 1px solid var(--color-border-tertiary);
+  background: var(--color-background-primary);
+  position: sticky; top: 64px; z-index: 9;
+  overflow-x: auto; scrollbar-width: none;
+}
+.prf-tab {
+  flex: 1; min-width: 56px;
+  display: flex; flex-direction: column; align-items: center;
+  gap: 3px;
+  padding: 10px 4px;
+  border: none; background: none;
+  font-size: 10px; font-weight: 600;
+  color: var(--color-text-tertiary);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  font-family: var(--font-sans);
+  transition: .2s;
+  white-space: nowrap;
+}
+.prf-tab i { font-size: 18px; }
+.prf-tab.act { color: var(--color-accent-primary); border-bottom-color: var(--color-accent-primary); }
+
+/* Auth sekmeler */
+.prf-auth-tab {
+  flex: 1; padding: 10px;
+  border: none; background: none;
+  font-size: 13px; font-weight: 600;
+  color: var(--color-text-tertiary);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  font-family: var(--font-sans);
+  transition: .2s;
+}
+.prf-auth-tab.act { color: var(--color-accent-primary); border-bottom-color: var(--color-accent-primary); }
+
+/* Hata metni */
+.prf-err { font-size: 12px; color: #EF4444; text-align: center; margin-bottom: .5rem; }
+
+/* Link buton */
+.prf-link-btn {
+  background: none; border: none; cursor: pointer;
+  color: var(--color-accent-primary);
+  font-size: 12px; font-weight: 600;
+  font-family: var(--font-sans);
+  width: 100%; text-align: center;
+  padding: .5rem 0; margin-top: .3rem;
+}
+
+/* Göz butonu */
+.prf-eye-btn {
+  position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+  background: none; border: none; cursor: pointer;
+  color: var(--color-text-tertiary); font-size: 18px; padding: 0;
+}
+
+/* Avatar küçük */
+.prf-avatar-sm {
+  width: 52px; height: 52px; border-radius: 50%;
+  background: var(--color-background-secondary);
+  border: 2px solid var(--color-border-secondary);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px; overflow: hidden; flex-shrink: 0;
+}
+
+/* Sınav tipi butonu */
+.exam-type-btn {
+  border: 1.5px solid var(--color-border-secondary);
+  border-radius: var(--border-radius-md);
+  background: var(--color-background-secondary);
+  color: var(--color-text-secondary);
+  font-size: 13px; font-weight: 600;
+  font-family: var(--font-sans);
+  cursor: pointer; padding: 10px;
+  transition: .2s; width: 100%;
+}
+.exam-type-btn:hover { border-color: var(--color-accent-primary); color: var(--color-accent-primary); }
+.exam-type-btn.act { border-color: var(--color-accent-primary); background: rgba(99,102,241,.08); color: var(--color-accent-primary); }
+body.dark-mode .exam-type-btn.act { background: rgba(129,140,248,.12); }
+
+/* Spin animasyonu senkronizasyon için */
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }

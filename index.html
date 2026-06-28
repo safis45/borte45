@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#F8FAFC" id="theme-color-meta">
+<title>Kişisel Asistan</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+
+<!-- CSS -->
+<link rel="stylesheet" href="css/variables.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/home.css">
+<link rel="stylesheet" href="css/calendar.css">
+<link rel="stylesheet" href="css/study.css">
+<link rel="stylesheet" href="css/pomodoro.css">
+<link rel="stylesheet" href="css/exams.css">
+<link rel="stylesheet" href="css/onboarding.css">
+<link rel="stylesheet" href="css/features.css">
+<link rel="stylesheet" href="css/profile.css">
+</head>
+<body>
+
+<div class="app">
+<h2 class="sr-only" style="display:none;">Görev takip, takvim, ders programı ve pomodoro uygulaması</h2>
+
+<!-- ========== ONBOARDING ========== -->
+<div id="s-onboarding" class="screen">
+  <div class="onb-emoji">👋</div>
+  <div class="onb-title">Hoş Geldin!</div>
+  <div class="onb-sub">Önce uygulamayı sana göre<br>hazırlayalım.</div>
+  <div class="onb-question">Hangi sınava hazırlanıyorsun?</div>
+  <div class="onb-choices">
+    <button class="onb-choice-btn kpss-btn" onclick="selectExamTypeAndStart('KPSS')">
+      🏛 KPSS
+      <span class="onb-badge">Kamu Personeli Seçme</span>
+    </button>
+    <button class="onb-choice-btn" onclick="selectExamTypeAndStart('YKS')">
+      📚 YKS
+      <span class="onb-badge">TYT / AYT</span>
+    </button>
+  </div>
+  <div class="onb-footer">
+    Seçimin daha sonra Ayarlar'dan değiştirilebilir.<br>
+    Ders listeleri, denemeler ve hedefler<br>seçtiğin sınava göre düzenlenir.
+  </div>
+</div>
+
+<!-- ========== HOME ========== -->
+<div id="s-home" class="screen active">
+  <div class="hdr">
+    <div><div class="hdr-t">Görevlerim</div><div class="hdr-s" id="home-date"></div></div>
+    <div class="ibts">
+      <button class="ibt" onclick="switchS('backup',null)" aria-label="Ayarlar"><i class="ti ti-settings" id="theme-icon-settings"></i></button>
+      <button class="ibt" onclick="toggleTheme()" aria-label="Temayı Değiştir"><i class="ti ti-moon" id="theme-icon"></i></button>
+      <button class="ibt" onclick="openModal('task',null)" aria-label="Görev ekle" style="background:var(--color-accent-primary);color:white;"><i class="ti ti-plus"></i></button>
+    </div>
+  </div>
+  <div id="home-streak-card"></div>
+  <div id="home-mini-cards"></div>
+  <div id="home-ai-coach"></div>
+  <div id="home-rival-card" style="display:none;"></div>
+  <div id="home-countdown"></div>
+  <div id="home-goal-bars"></div>
+  <div id="home-daily-tasks"></div>
+  <div id="home-motivation-drop"></div>
+  <div id="home-notifs"></div>
+  <div class="prog-wrap"><div class="prog-bar"><div class="prog-fill" id="home-prog" style="width:0%"></div></div><div class="prog-lbl" id="home-prog-lbl"></div></div>
+  <div class="sec" id="home-list" style="margin-top:10px;"></div>
+</div>
+
+<!-- ========== TAKVİM ========== -->
+<div id="s-cal" class="screen">
+  <div class="hdr">
+    <div><div class="hdr-t">Takvim</div></div>
+    <div class="ibts"><button class="ibt" onclick="openModal('task',selDate)" aria-label="Görev ekle"><i class="ti ti-plus"></i></button></div>
+  </div>
+  <div class="cal-nav">
+    <button class="cal-arr" onclick="chgMonth(-1)" aria-label="Önceki ay"><i class="ti ti-chevron-left"></i></button>
+    <span class="cal-month" id="cal-month-lbl"></span>
+    <button class="cal-arr" onclick="chgMonth(1)" aria-label="Sonraki ay"><i class="ti ti-chevron-right"></i></button>
+  </div>
+  <div class="cal-grid">
+    <div class="cal-dow" id="cal-dow"></div>
+    <div class="cal-weeks" id="cal-weeks"></div>
+    <div id="cal-legend"></div>
+  </div>
+  <div class="sdp">
+    <div class="sdp-head"><div class="sdp-lbl" id="sdp-lbl"></div><button class="sdp-add" onclick="openModal('task',selDate)"><i class="ti ti-circle-plus"></i> Görev ekle</button></div>
+    <div id="sdp-tasks"></div>
+  </div>
+</div>
+
+<!-- ========== DERSLER ========== -->
+<div id="s-study" class="screen">
+  <div class="hdr">
+    <div><div class="hdr-t">Dersler</div><div class="hdr-s" id="study-week-lbl"></div></div>
+    <div class="ibts"><button class="ibt" id="study-hdr-btn" style="display:none;"><i class="ti ti-plus" id="study-hdr-btn-icon"></i></button></div>
+  </div>
+  <div id="study-tab-bar" style="display:flex;border-bottom:1px solid var(--color-border-tertiary);background:var(--color-background-primary);position:sticky;top:64px;z-index:9;overflow-x:auto;scrollbar-width:none;">
+    <button class="stab act" id="stab-genel"   onclick="switchStudyTab('genel')"   style="flex:1;min-width:60px;padding:10px 6px;border:none;background:none;font-size:11px;font-weight:600;color:var(--color-text-secondary);cursor:pointer;border-bottom:2px solid transparent;font-family:var(--font-sans);transition:.2s;white-space:nowrap;"><i class="ti ti-home-2"></i><br>Genel</button>
+    <button class="stab"     id="stab-program" onclick="switchStudyTab('program')" style="flex:1;min-width:60px;padding:10px 6px;border:none;background:none;font-size:11px;font-weight:600;color:var(--color-text-secondary);cursor:pointer;border-bottom:2px solid transparent;font-family:var(--font-sans);transition:.2s;white-space:nowrap;"><i class="ti ti-layout-list"></i><br>Program</button>
+    <button class="stab"     id="stab-giris"   onclick="switchStudyTab('giris')"   style="flex:1;min-width:60px;padding:10px 6px;border:none;background:none;font-size:11px;font-weight:600;color:var(--color-text-secondary);cursor:pointer;border-bottom:2px solid transparent;font-family:var(--font-sans);transition:.2s;white-space:nowrap;"><i class="ti ti-pencil-plus"></i><br>Giriş</button>
+    <button class="stab"     id="stab-pomo"    onclick="switchStudyTab('pomo')"    style="flex:1;min-width:60px;padding:10px 6px;border:none;background:none;font-size:11px;font-weight:600;color:var(--color-text-secondary);cursor:pointer;border-bottom:2px solid transparent;font-family:var(--font-sans);transition:.2s;white-space:nowrap;"><i class="ti ti-clock-play"></i><br>Pomodoro</button>
+    <button class="stab"     id="stab-deneme"  onclick="switchStudyTab('deneme')"  style="flex:1;min-width:60px;padding:10px 6px;border:none;background:none;font-size:11px;font-weight:600;color:var(--color-text-secondary);cursor:pointer;border-bottom:2px solid transparent;font-family:var(--font-sans);transition:.2s;white-space:nowrap;"><i class="ti ti-file-check"></i><br>Denemeler</button>
+    <button class="stab"     id="stab-istat"   onclick="switchStudyTab('istat')"   style="flex:1;min-width:60px;padding:10px 6px;border:none;background:none;font-size:11px;font-weight:600;color:var(--color-text-secondary);cursor:pointer;border-bottom:2px solid transparent;font-family:var(--font-sans);transition:.2s;white-space:nowrap;"><i class="ti ti-chart-bar"></i><br>İstatistik</button>
+  </div>
+  <div id="study-pane-genel"   class="study-pane" style="padding:.8rem 1.2rem 0;"><div id="study-genel-content"></div></div>
+  <div id="study-pane-program" class="study-pane" style="padding:.8rem 1.2rem 0;display:none;"><div id="study-program-content"></div></div>
+  <div id="study-pane-giris"   class="study-pane" style="padding:.8rem 1.2rem 0;display:none;"><div id="study-giris-content"></div></div>
+  <div id="study-pane-pomo"    class="study-pane" style="padding:.8rem 1.2rem 0;display:none;">
+    <div style="font-size:12px;font-weight:600;color:var(--color-text-secondary);margin-bottom:.5rem" id="pomo-stat-lbl2"></div>
+    <div id="pomo-content2"></div>
+  </div>
+  <div id="study-pane-istat"   class="study-pane" style="padding:.8rem 1.2rem 0;display:none;"><div id="study-istat-content"></div></div>
+  <div id="study-pane-deneme"  class="study-pane" style="padding:.8rem 1.2rem 0;display:none;"><div id="study-deneme-content"></div></div>
+</div>
+
+<!-- ========== PROFİL ========== -->
+<div id="s-profile" class="screen">
+  <div class="hdr">
+    <div><div class="hdr-t">Profil</div><div class="hdr-s" id="profile-hdr-sub">Hesabın</div></div>
+    <div class="ibts">
+      <button class="ibt" onclick="toggleTheme()" aria-label="Tema"><i class="ti ti-moon" id="theme-icon2"></i></button>
+    </div>
+  </div>
+  <div id="profile-content"></div>
+</div>
+
+<!-- ========== AYARLAR ========== -->
+<div id="s-backup" class="screen">
+  <div class="hdr"><div><div class="hdr-t">Ayarlar</div><div class="hdr-s">Yedekleme & Veri</div></div></div>
+  <div style="padding:.8rem 1.2rem 0" id="backup-content"></div>
+</div>
+
+<!-- ========== BAŞARIMLAR ========== -->
+<div id="s-achievements" class="screen">
+  <div class="hdr">
+    <div><div class="hdr-t">Başarımlar</div><div class="hdr-s">Tüm rozetlerin</div></div>
+    <div class="ibts">
+      <button class="ibt" onclick="toggleTheme()" aria-label="Tema"><i class="ti ti-moon" id="theme-icon3"></i></button>
+    </div>
+  </div>
+  <div id="achievements-content"></div>
+</div>
+
+<!-- ========== ARAMA ========== -->
+<div id="s-search" class="screen">
+  <div class="hdr">
+    <div><div class="hdr-t">Arama</div></div>
+  </div>
+  <div class="search-bar-wrap">
+    <div class="search-input-wrap">
+      <i class="ti ti-search"></i>
+      <input class="search-input" id="search-input" type="text" placeholder="Görev, konu, deneme ara..." oninput="onSearchInput(this.value)" autocomplete="off"/>
+      <button onclick="document.getElementById('search-input').value='';runSearch('');" style="background:none;border:none;cursor:pointer;color:var(--color-text-tertiary);font-size:18px;padding:0;"><i class="ti ti-x"></i></button>
+    </div>
+  </div>
+  <div id="search-content"></div>
+</div>
+
+<!-- ========== ALT NAV ========== -->
+<div class="bnav">
+  <button class="nb act" onclick="switchS('home',this)"         aria-label="Bugün"><i class="ti ti-smart-home"></i>Bugün</button>
+  <button class="nb"     onclick="switchS('cal',this)"          aria-label="Takvim"><i class="ti ti-calendar-event"></i>Takvim</button>
+  <button class="nb"     onclick="switchS('study',this)"        aria-label="Dersler"><i class="ti ti-books"></i>Dersler</button>
+  <button class="nb"     onclick="switchS('profile',this)"      aria-label="Profil"><i class="ti ti-user-circle"></i>Profil</button>
+</div>
+
+<!-- ========== MODALLER ========== -->
+<div class="modal-wrap" id="modal-task">
+  <div class="modal">
+    <div class="mhandle"></div>
+    <div class="mt">Yeni Görev</div>
+    <div class="fi"><label>Ne yapman gerekiyor?</label><input type="text" id="t-name" placeholder="Görevi yaz..."/></div>
+    <div class="row2">
+      <div class="fi"><label>Tarih</label><input type="date" id="t-date" style="cursor:pointer;" onclick="this.showPicker&&this.showPicker()"/></div>
+      <div class="fi"><label>Saat</label><input type="time" id="t-time" style="cursor:pointer;" onclick="this.showPicker&&this.showPicker()"/></div>
+    </div>
+    <div class="fi"><label>Tekrar</label>
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px">
+        <div class="tr-tab repeat-tab act" data-val="once"   onclick="selRepeat(this)" style="border:1px solid var(--color-border-secondary);border-radius:8px;cursor:pointer;padding:8px;text-align:center;font-size:12px;font-weight:500;">Bir kez</div>
+        <div class="tr-tab repeat-tab"     data-val="daily"  onclick="selRepeat(this)" style="border:1px solid var(--color-border-secondary);border-radius:8px;cursor:pointer;padding:8px;text-align:center;font-size:12px;font-weight:500;">Her gün</div>
+        <div class="tr-tab repeat-tab"     data-val="weekly" onclick="selRepeat(this)" style="border:1px solid var(--color-border-secondary);border-radius:8px;cursor:pointer;padding:8px;text-align:center;font-size:12px;font-weight:500;">Haftalık</div>
+        <div class="tr-tab repeat-tab"     data-val="custom" onclick="selRepeat(this)" style="border:1px solid var(--color-border-secondary);border-radius:8px;cursor:pointer;padding:8px;text-align:center;font-size:12px;font-weight:500;">Belirli günler</div>
+      </div>
+    </div>
+    <div class="fi" id="repeat-days-wrap" style="display:none;"><label>Hangi günler?</label>
+      <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px">
+        <div class="repeat-day-tab" data-idx="0" onclick="selRepeatDay(this)" style="border:1px solid var(--color-border-secondary);border-radius:8px;cursor:pointer;padding:6px 2px;text-align:center;font-size:11px;font-weight:500;color:var(--color-text-secondary);">Pzt</div>
+        <div class="repeat-day-tab" data-idx="1" onclick="selRepeatDay(this)" style="border:1px solid var(--color-border-secondary);border-radius:8px;cursor:pointer;padding:6px 2px;text-align:center;font-size:11px;font-weight:500;color:var(--color-text-secondary);">Sal</div>
+        <div class="repeat-day-tab" data-idx="2" onclick="selRepeatDay(this)" style="border:1px solid var(--color-border-secondary);border-radius:8px;cursor:pointer;padding:6px 2px;text-align:center;font-size:11px;font-weight:500;color:var(--color-text-secondary);">Çar</div>
+        <div class="repeat-day-tab" data-idx="3" onclick="selRepeatDay(this)" style="border:1px solid var(--color-border-secondary);border-radius:8px;cursor:pointer;padding:6px 2px;text-align:center;font-size:11px;font-weight:500;color:var(--color-text-secondary);">Per</div>
+        <div class="repeat-day-tab" data-idx="4" onclick="selRepeatDay(this)" style="border:1px solid var(--color-border-secondary);border-radius:8px;cursor:pointer;padding:6px 2px;text-align:center;font-size:11px;font-weight:500;color:var(--color-text-secondary);">Cum</div>
+        <div class="repeat-day-tab" data-idx="5" onclick="selRepeatDay(this)" style="border:1px solid var(--color-border-secondary);border-radius:8px;cursor:pointer;padding:6px 2px;text-align:center;font-size:11px;font-weight:500;color:var(--color-text-secondary);">Cmt</div>
+        <div class="repeat-day-tab" data-idx="6" onclick="selRepeatDay(this)" style="border:1px solid var(--color-border-secondary);border-radius:8px;cursor:pointer;padding:6px 2px;text-align:center;font-size:11px;font-weight:500;color:var(--color-text-secondary);">Paz</div>
+      </div>
+    </div>
+    <div class="fi"><label>Öncelik</label>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;">
+        <div class="tr-tab prio-tab" data-val="kritik" onclick="selPrio(this)" style="border:1px solid #FECACA;border-radius:8px;cursor:pointer;padding:7px 4px;text-align:center;font-size:11px;font-weight:600;color:#EF4444;background:#FEF2F2;">🔴 Kritik</div>
+        <div class="tr-tab prio-tab" data-val="yuksek" onclick="selPrio(this)" style="border:1px solid #FED7AA;border-radius:8px;cursor:pointer;padding:7px 4px;text-align:center;font-size:11px;font-weight:600;color:#F97316;background:#FFF7ED;">🟠 Yüksek</div>
+        <div class="tr-tab prio-tab act" data-val="normal" onclick="selPrio(this)" style="border:1px solid #A7F3D0;border-radius:8px;cursor:pointer;padding:7px 4px;text-align:center;font-size:11px;font-weight:600;color:#10B981;background:#F0FDF4;">🟢 Normal</div>
+        <div class="tr-tab prio-tab" data-val="dusuk" onclick="selPrio(this)" style="border:1px solid #BFDBFE;border-radius:8px;cursor:pointer;padding:7px 4px;text-align:center;font-size:11px;font-weight:600;color:#3B82F6;background:#EFF6FF;">🔵 Düşük</div>
+      </div>
+    </div>
+    <div class="fi"><label>Hatırlatma Sıklığı</label>
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px">
+        <div class="tr-tab rem-tab act" data-val="5"  onclick="selRem(this)" style="border:1px solid var(--color-border-secondary);border-radius:8px;cursor:pointer;padding:8px;text-align:center;font-size:12px;font-weight:500;">Her 5 dk</div>
+        <div class="tr-tab rem-tab"     data-val="15" onclick="selRem(this)" style="border:1px solid var(--color-border-secondary);border-radius:8px;cursor:pointer;padding:8px;text-align:center;font-size:12px;font-weight:500;">Her 15 dk</div>
+        <div class="tr-tab rem-tab"     data-val="30" onclick="selRem(this)" style="border:1px solid var(--color-border-secondary);border-radius:8px;cursor:pointer;padding:8px;text-align:center;font-size:12px;font-weight:500;">Her 30 dk</div>
+        <div class="tr-tab rem-tab"     data-val="60" onclick="selRem(this)" style="border:1px solid var(--color-border-secondary);border-radius:8px;cursor:pointer;padding:8px;text-align:center;font-size:12px;font-weight:500;">Her saat</div>
+      </div>
+    </div>
+    <div class="fi"><label>Hatırlatma Modu</label>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
+        <div class="tr-tab mode-tab"     data-val="Nazik"  onclick="selMode(this)" style="border:1px solid var(--color-border-secondary);border-radius:8px;cursor:pointer;padding:8px;text-align:center;font-size:12px;font-weight:500;">Nazik</div>
+        <div class="tr-tab mode-tab act" data-val="Normal" onclick="selMode(this)" style="border:1px solid var(--color-border-secondary);border-radius:8px;cursor:pointer;padding:8px;text-align:center;font-size:12px;font-weight:500;">Normal</div>
+        <div class="tr-tab mode-tab"     data-val="İnatçı" onclick="selMode(this)" style="border:1px solid var(--color-border-secondary);border-radius:8px;cursor:pointer;padding:8px;text-align:center;font-size:12px;font-weight:500;">İnatçı</div>
+      </div>
+    </div>
+    <div class="macts">
+      <button class="btn-s" style="flex:1" onclick="closeMod('modal-task')">İptal</button>
+      <button class="btn-p" style="flex:2" onclick="saveTask()">Kaydet</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-wrap" id="modal-recur-del">
+  <div class="modal">
+    <div class="mhandle"></div>
+    <div class="mt">Tekrar Eden Görevi Sil</div>
+    <div style="font-size:13px;font-weight:500;color:var(--color-text-secondary);margin-bottom:1.2rem;">Bu görev tekrar eden bir görev. Sadece bu gün için mi, yoksa tümü için mi silinsin?</div>
+    <div class="macts" style="flex-direction:column;gap:8px;">
+      <button class="btn-p" style="width:100%;" onclick="confirmDelRecur('one')"><i class="ti ti-calendar-minus"></i> Sadece bu günü sil</button>
+      <button class="btn-s" style="width:100%;color:#EF4444;border-color:#FECACA;" onclick="confirmDelRecur('all')"><i class="ti ti-trash"></i> Tüm tekrarı sil</button>
+      <button class="btn-s" style="width:100%;" onclick="closeMod('modal-recur-del')">İptal</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-wrap" id="modal-sch">
+  <div class="modal">
+    <div class="mhandle"></div>
+    <div class="mt">Programa Ders Ekle</div>
+    <div class="row2">
+      <div class="fi"><label>Gün</label>
+        <select id="sch-day"><option value="0">Pazartesi</option><option value="1">Salı</option><option value="2">Çarşamba</option><option value="3">Perşembe</option><option value="4">Cuma</option><option value="5">Cumartesi</option><option value="6">Pazar</option></select>
+      </div>
+      <div class="fi"><label>Ders</label>
+        <select id="sch-subj"><option>Matematik</option><option>Türkçe</option><option>Tarih</option><option>Coğrafya</option><option>Fizik</option><option>Kimya</option><option>Biyoloji</option><option>İngilizce</option><option>Vatandaşlık</option><option>Güncel Bilgiler</option></select>
+      </div>
+    </div>
+    <div class="row2">
+      <div class="fi"><label>Başlangıç</label><input type="time" id="sch-start" value="08:00"/></div>
+      <div class="fi"><label>Bitiş</label><input type="time" id="sch-end" value="10:00"/></div>
+    </div>
+    <div class="fi"><label>Hedef Soru (opsiyonel)</label><input type="number" id="sch-target" placeholder="örn. 40" min="0"/></div>
+    <div class="row2">
+      <div class="fi"><label>Süre Hedefi</label><input type="number" id="sch-duration" placeholder="örn. 2" min="0" step="0.5"/></div>
+      <div class="fi"><label>Birim</label><select id="sch-duration-unit"><option value="saat">Saat</option><option value="dk">Dakika</option></select></div>
+    </div>
+    <div class="macts">
+      <button class="btn-s" style="flex:1" onclick="closeMod('modal-sch')">İptal</button>
+      <button class="btn-p" style="flex:2" onclick="saveSch()">Ekle</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-wrap" id="modal-goal">
+  <div class="modal">
+    <div class="mhandle"></div>
+    <div class="mt">Haftalık Hedef</div>
+    <div id="goal-current-info" style="font-size:12px;color:var(--color-text-secondary);padding:0 0 8px;"></div>
+    <div id="goal-modal-body"></div>
+    <div class="macts">
+      <button class="btn-s" style="flex:1" onclick="closeMod('modal-goal')">İptal</button>
+      <button class="btn-p" style="flex:2" onclick="saveGoal()">Kaydet</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-wrap" id="modal-exam">
+  <div class="modal" style="max-height:90vh;overflow-y:auto;">
+    <div class="mhandle"></div>
+    <div class="mt">Deneme Ekle</div>
+    <div style="display:flex;gap:6px;margin-bottom:1rem;">
+      <button class="exam-type-btn act" id="exam-tyt-btn"  onclick="selExamType('TYT')">📋 TYT</button>
+      <button class="exam-type-btn"     id="exam-ayt-btn"  onclick="selExamType('AYT')">📚 AYT</button>
+      <button class="exam-type-btn"     id="exam-kpss-btn" onclick="selExamType('KPSS')">🏛 KPSS</button>
+    </div>
+    <div class="row2">
+      <div class="fi"><label>Tarih</label><input type="date" id="ex-date"/></div>
+      <div class="fi"><label>Deneme Adı</label><input type="text" id="ex-name" placeholder="örn. TYT Deneme 1"/></div>
+    </div>
+    <div id="exam-fields-tyt">
+      <div class="slbl">TYT Doğru / Yanlış</div>
+      <div class="row2">
+        <div class="fi"><label>Türkçe ✅</label><input type="number" id="ex-tyt-tur-c" placeholder="Doğru" min="0" oninput="calcExamNets()"/></div>
+        <div class="fi"><label>Türkçe ❌</label><input type="number" id="ex-tyt-tur-w" placeholder="Yanlış" min="0" oninput="calcExamNets()"/></div>
+      </div>
+      <div class="row2">
+        <div class="fi"><label>Matematik ✅</label><input type="number" id="ex-tyt-mat-c" placeholder="Doğru" min="0" oninput="calcExamNets()"/></div>
+        <div class="fi"><label>Matematik ❌</label><input type="number" id="ex-tyt-mat-w" placeholder="Yanlış" min="0" oninput="calcExamNets()"/></div>
+      </div>
+      <div class="row2">
+        <div class="fi"><label>Fen ✅</label><input type="number" id="ex-tyt-fen-c" placeholder="Doğru" min="0" oninput="calcExamNets()"/></div>
+        <div class="fi"><label>Fen ❌</label><input type="number" id="ex-tyt-fen-w" placeholder="Yanlış" min="0" oninput="calcExamNets()"/></div>
+      </div>
+      <div class="row2">
+        <div class="fi"><label>Sosyal ✅</label><input type="number" id="ex-tyt-sos-c" placeholder="Doğru" min="0" oninput="calcExamNets()"/></div>
+        <div class="fi"><label>Sosyal ❌</label><input type="number" id="ex-tyt-sos-w" placeholder="Yanlış" min="0" oninput="calcExamNets()"/></div>
+      </div>
+      <div id="ex-tyt-preview" style="font-size:12px;font-weight:700;color:var(--color-accent-primary);text-align:center;padding:5px 0;display:none;"></div>
+    </div>
+    <div id="exam-fields-ayt" style="display:none;">
+      <div class="slbl">AYT Doğru / Yanlış</div>
+      <div class="row2">
+        <div class="fi"><label>Matematik ✅</label><input type="number" id="ex-ayt-mat-c" placeholder="Doğru" min="0" oninput="calcExamNets()"/></div>
+        <div class="fi"><label>Matematik ❌</label><input type="number" id="ex-ayt-mat-w" placeholder="Yanlış" min="0" oninput="calcExamNets()"/></div>
+      </div>
+      <div class="row2">
+        <div class="fi"><label>Fizik ✅</label><input type="number" id="ex-ayt-fiz-c" placeholder="Doğru" min="0" oninput="calcExamNets()"/></div>
+        <div class="fi"><label>Fizik ❌</label><input type="number" id="ex-ayt-fiz-w" placeholder="Yanlış" min="0" oninput="calcExamNets()"/></div>
+      </div>
+      <div class="row2">
+        <div class="fi"><label>Kimya ✅</label><input type="number" id="ex-ayt-kim-c" placeholder="Doğru" min="0" oninput="calcExamNets()"/></div>
+        <div class="fi"><label>Kimya ❌</label><input type="number" id="ex-ayt-kim-w" placeholder="Yanlış" min="0" oninput="calcExamNets()"/></div>
+      </div>
+      <div class="row2">
+        <div class="fi"><label>Biyoloji ✅</label><input type="number" id="ex-ayt-bio-c" placeholder="Doğru" min="0" oninput="calcExamNets()"/></div>
+        <div class="fi"><label>Biyoloji ❌</label><input type="number" id="ex-ayt-bio-w" placeholder="Yanlış" min="0" oninput="calcExamNets()"/></div>
+      </div>
+      <div class="row2">
+        <div class="fi"><label>Tarih ✅</label><input type="number" id="ex-ayt-tar-c" placeholder="Doğru" min="0" oninput="calcExamNets()"/></div>
+        <div class="fi"><label>Tarih ❌</label><input type="number" id="ex-ayt-tar-w" placeholder="Yanlış" min="0" oninput="calcExamNets()"/></div>
+      </div>
+      <div class="row2">
+        <div class="fi"><label>Coğrafya ✅</label><input type="number" id="ex-ayt-cog-c" placeholder="Doğru" min="0" oninput="calcExamNets()"/></div>
+        <div class="fi"><label>Coğrafya ❌</label><input type="number" id="ex-ayt-cog-w" placeholder="Yanlış" min="0" oninput="calcExamNets()"/></div>
+      </div>
+      <div class="row2">
+        <div class="fi"><label>Edebiyat ✅</label><input type="number" id="ex-ayt-ede-c" placeholder="Doğru" min="0" oninput="calcExamNets()"/></div>
+        <div class="fi"><label>Edebiyat ❌</label><input type="number" id="ex-ayt-ede-w" placeholder="Yanlış" min="0" oninput="calcExamNets()"/></div>
+      </div>
+      <div class="row2">
+        <div class="fi"><label>Felsefe ✅</label><input type="number" id="ex-ayt-fel-c" placeholder="Doğru" min="0" oninput="calcExamNets()"/></div>
+        <div class="fi"><label>Felsefe ❌</label><input type="number" id="ex-ayt-fel-w" placeholder="Yanlış" min="0" oninput="calcExamNets()"/></div>
+      </div>
+      <div id="ex-ayt-preview" style="font-size:12px;font-weight:700;color:var(--color-accent-primary);text-align:center;padding:5px 0;display:none;"></div>
+    </div>
+    <div id="exam-fields-kpss" style="display:none;">
+      <div class="slbl">KPSS Doğru / Yanlış</div>
+      <div class="row2">
+        <div class="fi"><label>Türkçe ✅</label><input type="number" id="ex-kpss-tur-c" placeholder="Doğru" min="0" oninput="calcExamNets()"/></div>
+        <div class="fi"><label>Türkçe ❌</label><input type="number" id="ex-kpss-tur-w" placeholder="Yanlış" min="0" oninput="calcExamNets()"/></div>
+      </div>
+      <div class="row2">
+        <div class="fi"><label>Matematik ✅</label><input type="number" id="ex-kpss-mat-c" placeholder="Doğru" min="0" oninput="calcExamNets()"/></div>
+        <div class="fi"><label>Matematik ❌</label><input type="number" id="ex-kpss-mat-w" placeholder="Yanlış" min="0" oninput="calcExamNets()"/></div>
+      </div>
+      <div class="row2">
+        <div class="fi"><label>Tarih ✅</label><input type="number" id="ex-kpss-tar-c" placeholder="Doğru" min="0" oninput="calcExamNets()"/></div>
+        <div class="fi"><label>Tarih ❌</label><input type="number" id="ex-kpss-tar-w" placeholder="Yanlış" min="0" oninput="calcExamNets()"/></div>
+      </div>
+      <div class="row2">
+        <div class="fi"><label>Coğrafya ✅</label><input type="number" id="ex-kpss-cog-c" placeholder="Doğru" min="0" oninput="calcExamNets()"/></div>
+        <div class="fi"><label>Coğrafya ❌</label><input type="number" id="ex-kpss-cog-w" placeholder="Yanlış" min="0" oninput="calcExamNets()"/></div>
+      </div>
+      <div class="row2">
+        <div class="fi"><label>Vatandaşlık ✅</label><input type="number" id="ex-kpss-vat-c" placeholder="Doğru" min="0" oninput="calcExamNets()"/></div>
+        <div class="fi"><label>Vatandaşlık ❌</label><input type="number" id="ex-kpss-vat-w" placeholder="Yanlış" min="0" oninput="calcExamNets()"/></div>
+      </div>
+      <div class="row2">
+        <div class="fi"><label>Güncel ✅</label><input type="number" id="ex-kpss-gun-c" placeholder="Doğru" min="0" oninput="calcExamNets()"/></div>
+        <div class="fi"><label>Güncel ❌</label><input type="number" id="ex-kpss-gun-w" placeholder="Yanlış" min="0" oninput="calcExamNets()"/></div>
+      </div>
+      <div class="fi"><label>⏱ Deneme Süresi (Dakika)</label><input type="number" id="ex-kpss-sure" placeholder="örn. 120" min="1"/></div>
+      <div id="ex-kpss-preview" style="font-size:12px;font-weight:700;color:var(--color-accent-primary);text-align:center;padding:5px 0;display:none;"></div>
+    </div>
+    <div class="fi" style="margin-top:.5rem;"><label>Not</label><input type="text" id="ex-note" placeholder="örn. Süre sıkıştı..."/></div>
+    <div class="macts">
+      <button class="btn-s" style="flex:1" onclick="closeMod('modal-exam')">İptal</button>
+      <button class="btn-p" style="flex:2" onclick="saveExam()">Kaydet</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-wrap" id="modal-log">
+  <div class="modal">
+    <div class="mhandle"></div>
+    <div class="mt">Çalışma Girişi Ekle</div>
+    <div class="fi"><label>Tarih</label><input type="date" id="l-date"/></div>
+    <div class="row2">
+      <div class="fi"><label>Ders</label>
+        <select id="l-subj"><option>Matematik</option><option>Türkçe</option><option>Tarih</option><option>Coğrafya</option><option>Fizik</option><option>Kimya</option><option>Biyoloji</option><option>İngilizce</option><option>Vatandaşlık</option><option>Güncel Bilgiler</option></select>
+      </div>
+      <div class="fi"><label>Alt Konu</label><input type="text" id="l-topic" placeholder="örn. Üslü Sayılar"/></div>
+    </div>
+    <div class="row2">
+      <div class="fi"><label>Çözülen Soru</label><input type="number" id="l-q" placeholder="0" min="0"/></div>
+      <div class="fi"><label>Süre (dk)</label><input type="number" id="l-min" placeholder="60" min="0"/></div>
+    </div>
+    <div class="row2">
+      <div class="fi"><label>✅ Doğru</label><input type="number" id="l-correct" placeholder="0" min="0" oninput="updateNetPreview()"/></div>
+      <div class="fi"><label>❌ Yanlış</label><input type="number" id="l-wrong" placeholder="0" min="0" oninput="updateNetPreview()"/></div>
+    </div>
+    <div id="l-net-preview" style="font-size:12px;font-weight:600;color:var(--color-accent-primary);padding:4px 0;display:none;text-align:center;"></div>
+    <div class="fi"><label>Not</label><input type="text" id="l-note" placeholder="Ekstra notlar..."/></div>
+    <div class="macts">
+      <button class="btn-s" style="flex:1" onclick="closeMod('modal-log')">İptal</button>
+      <button class="btn-p" style="flex:2" onclick="saveStudyLog()">Kaydet</button>
+    </div>
+  </div>
+</div>
+
+<!-- Deneme karşılaştırma modalı (içerik JS tarafından doldurulur) -->
+<div class="modal-wrap" id="modal-exam-compare"></div>
+
+<!-- Haftalık rapor modalı -->
+<div class="modal-wrap" id="modal-weekly-report">
+  <div class="modal" style="max-height:90vh;overflow-y:auto;">
+    <div class="mhandle"></div>
+    <div class="mt">📊 Haftalık Rapor</div>
+    <div id="weekly-report-content"></div>
+    <div class="macts">
+      <button class="btn-p" style="flex:1" onclick="closeMod('modal-weekly-report')">Kapat</button>
+    </div>
+  </div>
+</div>
+
+<!-- ========== KÜTÜPHANELER ========== -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+
+<!-- ========== JS — YÜKLEME SIRASI ÖNEMLİ ========== -->
+<script src="js/config.js"></script>
+<script src="js/helpers.js"></script>
+<script src="js/notifications.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/router.js"></script>
+<script src="js/pages/home.js"></script>
+<script src="js/pages/calendar.js"></script>
+<script src="js/pages/study.js"></script>
+<script src="js/pages/pomodoro.js"></script>
+<script src="js/pages/exams.js"></script>
+<script src="js/pages/settings.js"></script>
+<script src="js/pages/profile.js"></script>
+<script src="js/pages/achievements.js"></script>
+<script src="js/pages/search.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>

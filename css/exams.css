@@ -1,0 +1,33 @@
+/* === DENEME SINAVI === */
+.exam-type-btn {
+  flex: 1; padding: 8px 6px; font-size: 12px; font-weight: 600;
+  border: 2px solid var(--color-border-secondary);
+  border-radius: var(--border-radius-md);
+  background: var(--color-background-secondary);
+  color: var(--color-text-secondary);
+  cursor: pointer; font-family: var(--font-sans);
+  transition: .2s; text-align: center;
+}
+.exam-type-btn.act { border-color: var(--color-accent-primary); color: var(--color-accent-primary); background: var(--color-background-primary); }
+.exam-card { background: var(--color-background-primary); border: 1px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: .9rem 1rem; margin-bottom: .6rem; box-shadow: var(--shadow-sm); }
+.exam-card-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: .5rem; }
+.exam-badge     { font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 6px; letter-spacing: .04em; }
+.eb-tyt  { background: #DBEAFE; color: #1E40AF; }
+.eb-ayt  { background: #EDE9FE; color: #5B21B6; }
+.eb-kpss { background: #FEF3C7; color: #92400E; }
+body.dark-mode .eb-tyt  { background: #1E3A8A; color: #BFDBFE; }
+body.dark-mode .eb-ayt  { background: #3B0764; color: #C4B5FD; }
+body.dark-mode .eb-kpss { background: #451A03; color: #FDE68A; }
+.net-history-row { display: flex; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--color-border-tertiary); font-size: 12px; }
+.net-history-row:last-child { border-bottom: none; }
+.net-arrow { font-size: 12px; font-weight: 700; }
+.net-up    { color: #10B981; }
+.net-dn    { color: #EF4444; }
+.net-same  { color: var(--color-text-tertiary); }
+
+/* === YEDEKLEME / AYARLAR === */
+.backup-row       { display: flex; align-items: center; justify-content: space-between; padding: .7rem 0; border-bottom: 1px solid var(--color-border-tertiary); }
+.backup-row:last-child { border-bottom: none; }
+.backup-info      { flex: 1; }
+.backup-title     { font-size: 13px; font-weight: 600; color: var(--color-text-primary); }
+.backup-sub       { font-size: 11px; font-weight: 500; color: var(--color-text-secondary); margin-top: 2px; }

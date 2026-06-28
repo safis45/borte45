@@ -1,0 +1,135 @@
+/* ============================================================
+   onboarding.css — İlk açılış ekranı stilleri
+   ============================================================ */
+
+#s-onboarding {
+  min-height: 100vh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.5rem;
+  background: var(--color-background-primary);
+  text-align: center;
+  animation: fadeIn 0.4s ease;
+}
+
+#s-onboarding.active {
+  display: flex;
+}
+
+.onb-emoji {
+  font-size: 56px;
+  line-height: 1;
+  margin-bottom: 1.2rem;
+  animation: bounceIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes bounceIn {
+  from { transform: scale(0.5); opacity: 0; }
+  to   { transform: scale(1);   opacity: 1; }
+}
+
+.onb-title {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--color-text-primary);
+  letter-spacing: -0.03em;
+  margin-bottom: 0.5rem;
+}
+
+.onb-sub {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  margin-bottom: 2.5rem;
+  line-height: 1.5;
+}
+
+.onb-question {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin-bottom: 1.2rem;
+}
+
+.onb-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  max-width: 300px;
+}
+
+.onb-choice-btn {
+  padding: 1.1rem 1.5rem;
+  border-radius: var(--border-radius-lg);
+  border: 2px solid var(--color-border-secondary);
+  background: var(--color-background-secondary);
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.onb-choice-btn:hover,
+.onb-choice-btn:active {
+  border-color: var(--color-accent-primary);
+  background: rgba(99, 102, 241, 0.08);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(99, 102, 241, 0.15);
+}
+
+.onb-choice-btn .onb-badge {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: rgba(99, 102, 241, 0.12);
+  color: var(--color-accent-primary);
+  letter-spacing: 0.04em;
+}
+
+.onb-choice-btn.kpss-btn:hover,
+.onb-choice-btn.kpss-btn:active {
+  border-color: #F59E0B;
+  background: rgba(245, 158, 11, 0.08);
+  box-shadow: 0 6px 16px rgba(245, 158, 11, 0.15);
+}
+.onb-choice-btn.kpss-btn .onb-badge {
+  background: rgba(245, 158, 11, 0.12);
+  color: #F59E0B;
+}
+
+.onb-footer {
+  margin-top: 2rem;
+  font-size: 11px;
+  color: var(--color-text-tertiary);
+  line-height: 1.6;
+}
+
+/* Settings'de sınav tipi değiştir butonu */
+.exam-type-change-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: .8rem 0;
+  border-top: 1px solid var(--color-border-tertiary);
+  margin-top: .5rem;
+}
+.exam-type-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 99px;
+}
+.exam-type-badge.kpss { background: rgba(245,158,11,0.12); color: #F59E0B; }
+.exam-type-badge.yks  { background: rgba(99,102,241,0.12);  color: var(--color-accent-primary); }

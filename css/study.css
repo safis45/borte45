@@ -1,0 +1,32 @@
+/* === ÇALIŞMA SEKMELERİ === */
+.study-pane { padding: .8rem 1.2rem 0; }
+
+/* Haftalık hedef kartı */
+.weekly-goal-card { background: var(--color-background-secondary); border-radius: var(--border-radius-lg); padding: 1rem 1.2rem; margin-bottom: 1rem; border: 1px solid var(--color-border-tertiary); }
+.wg-header  { display: flex; align-items: center; justify-content: space-between; margin-bottom: .6rem; }
+.wg-title   { font-size: 13px; font-weight: 700; color: var(--color-text-primary); }
+.wg-edit-btn { font-size: 12px; font-weight: 600; color: var(--color-accent-primary); background: none; border: none; cursor: pointer; font-family: var(--font-sans); }
+.wg-pct     { font-size: 26px; font-weight: 800; color: var(--color-accent-primary); line-height: 1; }
+.wg-sub     { font-size: 11px; font-weight: 500; color: var(--color-text-secondary); margin-top: 3px; }
+.wg-bar     { height: 10px; background: var(--color-background-primary); border-radius: 99px; overflow: hidden; margin: .6rem 0 .3rem; }
+.wg-fill    { height: 100%; border-radius: 99px; transition: width .5s; }
+
+/* Eksik ders uyarıları */
+.missing-warn {
+  display: flex; align-items: flex-start; gap: 8px;
+  padding: .6rem .8rem;
+  background: #FFFBEB; border: 1px solid #FDE68A;
+  border-radius: var(--border-radius-md);
+  margin-bottom: 5px;
+  font-size: 12px; font-weight: 500; color: #92400E;
+}
+body.dark-mode .missing-warn { background: #451A03; border-color: #78350F; color: #FDE68A; }
+.missing-warn i { color: #F59E0B; font-size: 15px; flex-shrink: 0; margin-top: 1px; }
+
+/* Program haftalık stats */
+.sch-week-pill {
+  display: inline-block;
+  font-size: 10px; font-weight: 700;
+  padding: 2px 7px; border-radius: 5px;
+  margin-top: 3px;
+}

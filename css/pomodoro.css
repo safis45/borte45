@@ -1,0 +1,29 @@
+/* === POMODORO === */
+.pomo-ring-wrap {
+  position: relative;
+  width: 160px; height: 160px;
+  margin: 1rem auto 1.5rem;
+}
+.pomo-time { font-size: 36px; font-weight: 700; color: var(--color-text-primary); line-height: 1; letter-spacing: -0.03em; }
+.pomo-sub  { font-size: 13px; font-weight: 500; color: var(--color-text-secondary); margin-top: 4px; }
+.pctrls    { display: flex; justify-content: center; gap: 16px; margin-top: 1rem; }
+.pb {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: var(--color-background-secondary);
+  border: 1px solid var(--color-border-secondary);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; color: var(--color-text-primary);
+  transition: 0.2s;
+}
+.pb:hover { transform: scale(1.05); background: var(--color-border-tertiary); }
+.pb.pp {
+  background: var(--color-accent-primary);
+  color: var(--color-accent-text);
+  border-color: var(--color-accent-primary);
+  width: 56px; height: 56px;
+  box-shadow: 0 4px 12px rgba(99,102,241,0.3);
+}
+.pb.pp:hover { background: var(--color-accent-hover); transform: scale(1.05); }
+.pb.pp i { font-size: 24px; }
+.pb i    { font-size: 20px; }

@@ -1,0 +1,91 @@
+/* === ALT NAVİGASYON === */
+.bnav {
+  display: flex;
+  border-top: 1px solid var(--color-border-tertiary);
+  background: var(--color-background-primary);
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  max-width: 380px;
+  z-index: 20;
+  box-shadow: 0 -4px 10px rgba(0,0,0,0.03);
+  padding-bottom: 5px;
+}
+.nb {
+  flex: 1;
+  padding: 10px 0 6px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: var(--color-text-tertiary);
+  font-size: 10px;
+  font-weight: 500;
+  font-family: var(--font-sans);
+  transition: 0.2s;
+}
+.nb i { font-size: 20px; transition: 0.2s; }
+.nb.act { color: var(--color-accent-primary); }
+.nb.act i { transform: scale(1.15); }
+
+/* === HEADER === */
+.hdr {
+  padding: 1.2rem 1.2rem .8rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  background: var(--color-background-primary);
+  z-index: 10;
+  border-bottom: 1px solid var(--color-border-tertiary);
+}
+.hdr-t { font-size: 20px; font-weight: 700; color: var(--color-text-primary); letter-spacing: -0.02em; }
+.hdr-s { font-size: 12px; color: var(--color-text-secondary); margin-top: 2px; }
+.ibt {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--color-background-secondary);
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--color-text-primary);
+  transition: 0.2s;
+}
+.ibt:hover { background: var(--color-border-secondary); transform: translateY(-1px); }
+.ibt i { font-size: 18px; }
+.ibts { display: flex; gap: 8px; }
+
+/* === MODAL === */
+.modal-wrap {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15,23,42,0.6);
+  z-index: 50;
+  align-items: flex-end;
+  backdrop-filter: blur(3px);
+}
+.modal-wrap.open { display: flex; animation: fadeBg 0.3s forwards; }
+@keyframes fadeBg { from { opacity: 0; } to { opacity: 1; } }
+.modal {
+  background: var(--color-background-primary);
+  border-radius: 20px 20px 0 0;
+  width: 100%;
+  max-width: 380px;
+  margin: 0 auto;
+  padding: 1.2rem 1.2rem 2.5rem;
+  box-shadow: 0 -10px 25px rgba(0,0,0,0.1);
+  transform: translateY(100%);
+  animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes slideUp { to { transform: translateY(0); } }
+.mhandle { width: 40px; height: 5px; border-radius: 3px; background: var(--color-border-secondary); margin: 0 auto 1.2rem; }
+.mt { font-size: 18px; font-weight: 700; color: var(--color-text-primary); margin-bottom: 1.2rem; letter-spacing: -0.02em; }
+.macts { display: flex; gap: 10px; margin-top: 1.5rem; }

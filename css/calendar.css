@@ -1,0 +1,70 @@
+/* === TAKVİM === */
+.cal-nav { display: flex; align-items: center; justify-content: space-between; padding: .8rem 1.2rem .6rem; }
+.cal-month { font-size: 16px; font-weight: 700; color: var(--color-text-primary); }
+.cal-arr {
+  width: 32px; height: 32px;
+  border: 1px solid var(--color-border-secondary);
+  border-radius: var(--border-radius-md);
+  background: var(--color-background-secondary);
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--color-text-secondary);
+  transition: 0.2s;
+}
+.cal-arr:hover { background: var(--color-border-tertiary); }
+.cal-grid   { padding: 0 .8rem; }
+.cal-dow    { display: grid; grid-template-columns: repeat(7,1fr); margin-bottom: 4px; }
+.cal-dow-c  { text-align: center; font-size: 11px; color: var(--color-text-tertiary); padding: 4px 0; font-weight: 600; text-transform: uppercase; }
+.cal-weeks  { display: flex; flex-direction: column; gap: 2px; }
+.cal-week   { display: grid; grid-template-columns: repeat(7,1fr); gap: 2px; }
+.cal-cell {
+  display: flex; flex-direction: column; align-items: center;
+  padding: 4px 2px; cursor: pointer;
+  border-radius: var(--border-radius-md);
+  min-height: 54px;
+  transition: 0.2s;
+  border: 1px solid transparent;
+  overflow: hidden; max-width: 100%;
+}
+.cal-cell:hover { background: var(--color-background-secondary); border-color: var(--color-border-tertiary); }
+.cal-num {
+  width: 28px; height: 28px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%;
+  font-size: 13px; font-weight: 500;
+  color: var(--color-text-primary);
+  flex-shrink: 0; transition: 0.2s;
+}
+.cal-cell.other .cal-num       { color: var(--color-text-tertiary); opacity: 0.5; }
+.cal-cell.today .cal-num       { background: var(--color-background-secondary); font-weight: 700; color: var(--color-accent-primary); }
+.cal-cell.sel                  { background: var(--color-background-secondary); border-color: var(--color-accent-primary); }
+.cal-cell.sel .cal-num         { background: var(--color-accent-primary); color: var(--color-accent-text); font-weight: 700; box-shadow: 0 2px 4px rgba(99,102,241,0.3); }
+.cal-preview { width: 100%; display: flex; flex-direction: column; gap: 2px; margin-top: 4px; padding: 0 2px; overflow: hidden; }
+.cal-pill {
+  font-size: 9px; font-weight: 600; line-height: 1.2;
+  padding: 2px 4px; border-radius: 4px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  width: 100%; letter-spacing: 0.02em;
+}
+.p-blue  { background: #DBEAFE; color: #1E40AF; }
+.p-red   { background: #FEE2E2; color: #991B1B; }
+.p-green { background: #D1FAE5; color: #065F46; }
+.p-more  { background: var(--color-border-tertiary); color: var(--color-text-secondary); text-align: center; }
+body.dark-mode .p-blue  { background: #1E3A8A; color: #BFDBFE; }
+body.dark-mode .p-red   { background: #7F1D1D; color: #FECACA; }
+body.dark-mode .p-green { background: #064E3B; color: #A7F3D0; }
+
+/* Seçili gün alt panel */
+.sdp         { margin: .8rem 1rem 0; border-top: 1px solid var(--color-border-tertiary); padding-top: .8rem; }
+.sdp-head    { display: flex; align-items: center; justify-content: space-between; margin-bottom: .8rem; }
+.sdp-lbl     { font-size: 13px; font-weight: 600; color: var(--color-text-secondary); }
+.sdp-add     { font-size: 12px; font-weight: 600; color: var(--color-accent-primary); background: none; border: none; cursor: pointer; font-family: var(--font-sans); display: flex; align-items: center; gap: 4px; }
+
+/* Performans renkleri */
+.cal-cell.perf-high .cal-num { background: #D1FAE5; color: #065F46; font-weight: 700; }
+.cal-cell.perf-mid  .cal-num { background: #FEF3C7; color: #92400E; font-weight: 700; }
+.cal-cell.perf-low  .cal-num { background: #FEE2E2; color: #991B1B; font-weight: 700; }
+body.dark-mode .cal-cell.perf-high .cal-num { background: #064E3B; color: #6EE7B7; }
+body.dark-mode .cal-cell.perf-mid  .cal-num { background: #451A03; color: #FCD34D; }
+body.dark-mode .cal-cell.perf-low  .cal-num { background: #450A0A; color: #FCA5A5; }
+.cal-cell.sel .cal-num { background: var(--color-accent-primary) !important; color: var(--color-accent-text) !important; }
